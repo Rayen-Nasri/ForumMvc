@@ -1,0 +1,34 @@
+@model AccueilViewModel
+@{
+    ViewData["Title"] = "Thèmes";
+    var moi = ViewBag.Moi as Utilisateur;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Thèmes</h1>
+    @if (moi != null && moi.Admin)
+    {
+        <a class="btn btn-primary" asp-controller="Theme" asp-action="Create">Ajouter un thème</a>
+    }
+</div>
+
+@foreach (var theme in Model.Themes)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h2 class="h5">
+                <a asp-controller="Theme" asp-action="Details" asp-route-id="@theme.Id">@theme.Titre</a>
+            </h2>
+            <p class="text-muted">@theme.Description</p>
+            <ul class="mb-0">
+                @foreach (var forum in Model.Forums.Where(f => f.Theme == theme))
+                {
+                    <li>
+                        <a asp-controller="Forum" asp-action="Details" asp-route-id="@forum.Id">@forum.Titre</a>
+                        <span class="text-muted">- @forum.Description</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+}

@@ -1,0 +1,31 @@
+@model IEnumerable<Post>
+@{
+    ViewData["Title"] = "Messages archivés";
+}
+
+<h1>Messages archivés</h1>
+<p><a asp-action="Index">Voir les messages non lus</a></p>
+
+<table class="table bg-white align-middle">
+    <thead>
+        <tr>
+            <th>Sujet</th>
+            <th>Auteur</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var post in Model)
+        {
+            var sujet = post.Sujet ? post : post.Fil;
+            <tr>
+                <td>
+                    <a asp-controller="Post" asp-action="Details" asp-route-id="@sujet.Id">@sujet.Titre</a>
+                    <div class="text-muted small">@post.Message</div>
+                </td>
+                <td>@post.Auteur.Pseudonyme</td>
+                <td class="text-nowrap">@post.DateCreation.ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,28 @@
+@model ForumThemeViewModel
+@{
+    ViewData["Title"] = "Ajouter un forum";
+}
+
+<h1>Ajouter un forum</h1>
+
+<form asp-action="Create" method="post" class="formulaire">
+    <div class="mb-3">
+        <label asp-for="Titre" class="form-label"></label>
+        <input asp-for="Titre" class="form-control" />
+        <span asp-validation-for="Titre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ThemeId" class="form-label"></label>
+        <select asp-for="ThemeId" asp-items="Model.Themes" class="form-select"></select>
+        <span asp-validation-for="ThemeId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

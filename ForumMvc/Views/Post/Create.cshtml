@@ -1,0 +1,29 @@
+@model PostViewModel
+@{
+    ViewData["Title"] = "Nouvelle discussion";
+}
+
+<h1>Nouvelle discussion</h1>
+
+<form asp-action="Create" method="post" class="formulaire">
+    <input type="hidden" asp-for="ForumId" />
+    <div class="mb-3">
+        <label asp-for="Titre" class="form-label"></label>
+        <input asp-for="Titre" class="form-control" />
+        <span asp-validation-for="Titre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Message" class="form-label"></label>
+        <textarea asp-for="Message" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Message" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="MotsCles" class="form-label"></label>
+        <input asp-for="MotsCles" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Publier</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

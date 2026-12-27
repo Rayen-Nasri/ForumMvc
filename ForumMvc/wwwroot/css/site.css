@@ -1,0 +1,45 @@
+body {
+    background-color: #eef1f3;
+    color: #1d2a33;
+}
+
+h1 {
+    font-size: 1.75rem;
+}
+
+.navbar {
+    background-color: #0a3f4a;
+}
+
+.btn-primary {
+    background-color: #0f5563;
+    border-color: #0f5563;
+}
+
+main a:not(.btn) {
+    color: #0f5563;
+}
+
+/* Largeur des formulaires */
+.formulaire {
+    max-width: 600px;
+}
+
+/* Garde les retours à la ligne des messages */
+.message {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Image de l'utilisateur, ou première lettre de son pseudonyme */
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #0f5563;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

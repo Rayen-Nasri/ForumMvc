@@ -1,0 +1,88 @@
+@{
+    var moi = ViewBag.Moi as Utilisateur; // null pour un visiteur
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Forum</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">Forum</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse" id="menu">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Thèmes</a>
+                        </li>
+                        @if (moi != null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="SuiviMessage" asp-action="Index">Non lus</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Abonnement" asp-action="Index">Abonnements</a>
+                            </li>
+                        }
+                        @if (moi != null && moi.Admin)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Utilisateur" asp-action="Index">Utilisateurs</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <form class="me-3" method="get" asp-controller="Post" asp-action="Rechercher">
+                        <input class="form-control" type="search" name="motsCles" placeholder="Rechercher" aria-label="Rechercher" />
+                    </form>
+
+                    <ul class="navbar-nav">
+                        @if (moi != null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Compte" asp-action="Profil">@moi.Pseudonyme</a>
+                            </li>
+                            <li class="nav-item">
+                                <form method="post" asp-controller="Compte" asp-action="Deconnexion">
+                                    <button class="nav-link">Se déconnecter</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Compte" asp-action="Connexion">Se connecter</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Compte" asp-action="Inscription">S'inscrire</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container pb-5">
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-success">@TempData["Message"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

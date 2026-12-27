@@ -1,0 +1,16 @@
+@model Post
+@{
+    ViewData["Title"] = "Supprimer le message";
+}
+
+<h1>Supprimer ce message ?</h1>
+<p class="message">@Model.Message</p>
+@if (Model.Sujet)
+{
+    <p>Ce message lance la discussion « @Model.Titre ». Toutes ses réponses seront supprimées aussi.</p>
+}
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a class="btn btn-link" asp-action="Details" asp-route-id="@(Model.Sujet ? Model.Id : Model.Fil.Id)">Annuler</a>
+</form>

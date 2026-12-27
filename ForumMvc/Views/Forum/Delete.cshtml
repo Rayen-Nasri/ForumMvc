@@ -1,0 +1,12 @@
+@model Forum
+@{
+    ViewData["Title"] = "Supprimer le forum";
+}
+
+<h1>Supprimer le forum « @Model.Titre » ?</h1>
+<p>Toutes ses discussions seront supprimées aussi.</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a class="btn btn-link" asp-action="Details" asp-route-id="@Model.Id">Annuler</a>
+</form>

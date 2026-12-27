@@ -1,0 +1,20 @@
+@model ForumDetailsViewModel
+@{
+    ViewData["Title"] = Model.Forum.Titre;
+    var moi = ViewBag.Moi as Utilisateur;
+}
+
+<a asp-controller="Theme" asp-action="Details" asp-route-id="@Model.Forum.Theme.Id">@Model.Forum.Theme.Titre</a>
+<h1>@Model.Forum.Titre</h1>
+<p class="text-muted">@Model.Forum.Description</p>
+
+<div class="mb-3">
+    <a class="btn btn-primary btn-sm" asp-controller="Post" asp-action="Create" asp-route-forumId="@Model.Forum.Id">Nouvelle discussion</a>
+    @if (moi != null && moi.Admin)
+    {
+        <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@Model.Forum.Id">Modifier</a>
+        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@Model.Forum.Id">Supprimer</a>
+    }
+</div>
+
+<partial name="_Discussions" model="Model.Discussions" />

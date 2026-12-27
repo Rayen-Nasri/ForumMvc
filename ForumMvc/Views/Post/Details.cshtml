@@ -1,0 +1,41 @@
+@model Post
+@{
+    ViewData["Title"] = Model.Titre;
+    var moi = ViewBag.Moi as Utilisateur;
+}
+
+<a asp-controller="Forum" asp-action="Details" asp-route-id="@Model.Forum.Id">@Model.Forum.Titre</a>
+<h1>@Model.Titre</h1>
+<p class="text-muted">Mots-clés : @Model.MotsCles</p>
+
+@if (moi != null && Model.Abonnes.Contains(moi))
+{
+    <form asp-controller="Abonnement" asp-action="Desabonner" asp-route-id="@Model.Id" method="post" class="mb-3">
+        <button type="submit" class="btn btn-outline-secondary btn-sm">Se désabonner</button>
+    </form>
+}
+else if (moi != null)
+{
+    <form asp-controller="Abonnement" asp-action="Abonner" asp-route-id="@Model.Id" method="post" class="mb-3">
+        <button type="submit" class="btn btn-outline-secondary btn-sm">S'abonner</button>
+    </form>
+}
+
+<partial name="_Message" model="Model" />
+@foreach (var reponse in Model.Reponses)
+{
+    <partial name="_Message" model="reponse" />
+}
+
+@if (moi != null)
+{
+    <form asp-action="Repondre" asp-route-id="@Model.Id" method="post">
+        <label for="message" class="form-label">Votre réponse</label>
+        <textarea id="message" name="message" class="form-control mb-2" rows="4" required></textarea>
+        <button type="submit" class="btn btn-primary">Répondre</button>
+    </form>
+}
+else
+{
+    <p><a asp-controller="Compte" asp-action="Connexion">Connectez-vous</a> pour répondre.</p>
+}

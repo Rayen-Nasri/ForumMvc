@@ -1,0 +1,23 @@
+@model Theme
+@{
+    ViewData["Title"] = "Ajouter un thème";
+}
+
+<h1>Ajouter un thème</h1>
+
+<form asp-action="Create" method="post" class="formulaire">
+    <div class="mb-3">
+        <label asp-for="Titre" class="form-label"></label>
+        <input asp-for="Titre" class="form-control" />
+        <span asp-validation-for="Titre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

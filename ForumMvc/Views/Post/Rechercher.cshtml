@@ -1,0 +1,13 @@
+@model IEnumerable<Post>
+@{
+    ViewData["Title"] = "Rechercher";
+}
+
+<h1>Rechercher une discussion</h1>
+
+<form asp-action="Rechercher" method="get" class="formulaire d-flex gap-2 mb-4">
+    <input class="form-control" type="search" name="motsCles" value="@ViewBag.MotsCles" placeholder="Mots-clés" aria-label="Mots-clés" />
+    <button type="submit" class="btn btn-primary">Rechercher</button>
+</form>
+
+<partial name="_Discussions" model="Model" />

@@ -1,0 +1,28 @@
+@model ThemeDetailsViewModel
+@{
+    ViewData["Title"] = Model.Theme.Titre;
+    var moi = ViewBag.Moi as Utilisateur;
+}
+
+<h1>@Model.Theme.Titre</h1>
+<p class="text-muted">@Model.Theme.Description</p>
+
+@if (moi != null && moi.Admin)
+{
+    <div class="mb-3">
+        <a class="btn btn-primary btn-sm" asp-controller="Forum" asp-action="Create" asp-route-themeId="@Model.Theme.Id">Ajouter un forum</a>
+        <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@Model.Theme.Id">Modifier</a>
+        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@Model.Theme.Id">Supprimer</a>
+    </div>
+}
+
+<h2 class="h5">Forums</h2>
+<ul>
+    @foreach (var forum in Model.Forums)
+    {
+        <li><a asp-controller="Forum" asp-action="Details" asp-route-id="@forum.Id">@forum.Titre</a></li>
+    }
+</ul>
+
+<h2 class="h5">Discussions</h2>
+<partial name="_Discussions" model="Model.Discussions" />

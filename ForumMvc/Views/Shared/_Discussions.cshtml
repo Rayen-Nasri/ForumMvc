@@ -1,0 +1,33 @@
+@model IEnumerable<Post>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Aucune discussion.</p>
+}
+else
+{
+    <table class="table table-hover bg-white align-middle">
+        <thead>
+            <tr>
+                <th>Discussion</th>
+                <th>Forum</th>
+                <th>Réponses</th>
+                <th>Dernier message</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sujet in Model)
+            {
+                <tr>
+                    <td>
+                        <a class="fw-bold" asp-controller="Post" asp-action="Details" asp-route-id="@sujet.Id">@sujet.Titre</a>
+                        <div class="text-muted small">par @sujet.Auteur.Pseudonyme</div>
+                    </td>
+                    <td>@sujet.Forum.Titre</td>
+                    <td>@sujet.Reponses.Count</td>
+                    <td class="text-nowrap">@sujet.DateDernierMessage.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

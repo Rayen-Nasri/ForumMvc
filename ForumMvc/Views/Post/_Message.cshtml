@@ -1,0 +1,23 @@
+@model Post
+@{
+    var moi = ViewBag.Moi as Utilisateur;
+}
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center gap-2">
+        <partial name="_Avatar" model="Model.Auteur" />
+        <strong>@Model.Auteur.Pseudonyme</strong>
+        <span class="text-muted">le @Model.DateCreation.ToString("dd/MM/yyyy à HH:mm")</span>
+    </div>
+    <div class="card-body">
+        <p class="message">@Model.Message</p>
+        <p class="text-muted small mb-0">@Model.Auteur.Signature</p>
+        @if (moi != null && moi.PeutModifier(Model))
+        {
+            <div class="mt-3">
+                <a class="btn btn-warning btn-sm" asp-controller="Post" asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+                <a class="btn btn-danger btn-sm" asp-controller="Post" asp-action="Delete" asp-route-id="@Model.Id">Supprimer</a>
+            </div>
+        }
+    </div>
+</div>

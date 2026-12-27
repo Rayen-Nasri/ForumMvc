@@ -1,0 +1,10 @@
+@model Utilisateur
+
+@if (Model.CheminAvatar != null)
+{
+    <img class="avatar" src="@Model.CheminAvatar" alt="" />
+}
+else
+{
+    <span class="avatar">@Model.Pseudonyme.Substring(0, 1).ToUpper()</span>
+}

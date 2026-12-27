@@ -1,0 +1,12 @@
+@model Theme
+@{
+    ViewData["Title"] = "Supprimer le thème";
+}
+
+<h1>Supprimer le thème « @Model.Titre » ?</h1>
+<p>Ses forums et toutes leurs discussions seront supprimés aussi.</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a class="btn btn-link" asp-action="Details" asp-route-id="@Model.Id">Annuler</a>
+</form>
